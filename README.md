@@ -27,6 +27,10 @@ npm run test:pdf
 Open the HTML report after a run with `npm run test:report`.
 Create a PDF summary from the latest JUnit results with `npm run test:pdf`.
 
+GitHub Actions runs the end-to-end suite on pushes and pull requests targeting
+`main`. The workflow uploads the HTML and JUnit reports as the
+`playwright-reports` artifact, including when tests fail.
+
 Tests use the supplied SauceDemo standard account by default. Override credentials
 or the target URL with `SAUCE_USERNAME`, `SAUCE_PASSWORD`, and `BASE_URL`
 environment variables when needed.
