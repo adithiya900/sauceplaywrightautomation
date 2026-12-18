@@ -5,6 +5,9 @@
   "description": "End-to-end tests for the SauceDemo shopping application",
   "scripts": {
     "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:negative": "playwright test --grep @negative",
+    "test:regression": "playwright test --grep @regression",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report",

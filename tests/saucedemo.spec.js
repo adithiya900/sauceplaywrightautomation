@@ -3,8 +3,8 @@ const { test, expect } = require('@playwright/test');
 const username = process.env.SAUCE_USERNAME || 'standard_user';
 const password = process.env.SAUCE_PASSWORD || 'secret_sauce';
 
-test.describe('Login', () => {
-  test('logs in with the standard user credentials', async ({ page }) => {
+test.describe('Login', { tag: '@regression' }, () => {
+  test('logs in with the standard user credentials', { tag: '@smoke' }, async ({ page }) => {
     await login(page);
 
     await expect(page.getByText('Products', { exact: true })).toBeVisible();
@@ -16,9 +16,11 @@ test.describe('Login', () => {
     { name: 'missing password', username: 'standard_user', password: '', message: 'Password is required' },
     { name: 'missing username', username: '', password: 'secret_sauce', message: 'Username is required' },
     { name: 'invalid credentials', username: 'invalid_user', password: 'wrong_password', message: 'Username and password do not match' },
+    { name: 'incorrect password for a valid user', username: 'standard_user', password: 'wrong_password', message: 'Username and password do not match' },
+    { name: 'unknown username with a valid password', username: 'unknown_user', password: 'secret_sauce', message: 'Username and password do not match' },
     { name: 'locked-out account', username: 'locked_out_user', password: 'secret_sauce', message: 'Sorry, this user has been locked out' }
   ]) {
-    test(`rejects ${scenario.name}`, async ({ page }) => {
+    test(`rejects ${scenario.name}`, { tag: '@negative' }, async ({ page }) => {
       await page.goto('/');
       await page.getByPlaceholder('Username').fill(scenario.username);
       await page.getByPlaceholder('Password').fill(scenario.password);
@@ -39,7 +41,7 @@ test.describe('Login', () => {
   });
 });
 
-test.describe('Product catalog', () => {
+test.describe('Product catalog', { tag: '@regression' }, () => {
   test.beforeEach(async ({ page }) => {
     await login(page);
   });
@@ -79,7 +81,7 @@ test.describe('Product catalog', () => {
     await expect(page).toHaveURL(/inventory\.html$/);
   });
 
-  test('adds multiple products and removes only the selected product', async ({ page }) => {
+  test('adds multiple products and removes only the selected product', { tag: '@smoke' }, async ({ page }) => {
     await addProduct(page, 'Sauce Labs Backpack');
     await addProduct(page, 'Sauce Labs Bike Light');
     await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
@@ -113,13 +115,13 @@ test.describe('Product catalog', () => {
   });
 });
 
-test.describe('Checkout', () => {
+test.describe('Checkout', { tag: '@regression' }, () => {
   for (const scenario of [
     { field: 'First Name', missing: 'First Name', message: 'First Name is required' },
     { field: 'Last Name', missing: 'Last Name', message: 'Last Name is required' },
     { field: 'Zip/Postal Code', missing: 'Zip/Postal Code', message: 'Postal Code is required' }
   ]) {
-    test(`requires ${scenario.field}`, async ({ page }) => {
+    test(`requires ${scenario.field}`, { tag: '@negative' }, async ({ page }) => {
       await startCheckout(page);
       for (const field of ['First Name', 'Last Name', 'Zip/Postal Code']) {
         if (field !== scenario.missing) {
@@ -141,7 +143,7 @@ test.describe('Checkout', () => {
     await expect(page.getByText('Sauce Labs Backpack', { exact: true })).toBeVisible();
   });
 
-  test('calculates totals and completes an order', async ({ page }) => {
+  test('calculates totals and completes an order', { tag: '@smoke' }, async ({ page }) => {
     await startCheckout(page);
     await page.getByLabel('First Name').fill('Test');
     await page.getByLabel('Last Name').fill('Customer');
