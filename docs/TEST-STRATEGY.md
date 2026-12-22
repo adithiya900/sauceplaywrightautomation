@@ -14,7 +14,9 @@ performance, accessibility, or compatibility.
 | Regression | Run the automated functional baseline | `npm run test:regression` or `npm test` |
 
 Tests in a category can be combined with `npx playwright test --grep
-"@smoke\|@negative"` if needed. CI runs the full suite on pushes and pull
+"@smoke\|@negative"` if needed. The suite runs in Chromium, Firefox, and
+WebKit; select one with `npm run test:chromium`, `npm run test:firefox`, or
+`npm run test:webkit`. CI runs each browser independently on pushes and pull
 requests to `main`.
 
 ## Test-case catalogue
@@ -45,7 +47,7 @@ human observation or dedicated tooling before it can be considered covered.
 | REG-01 | Regression | P1 | Run all automated test cases after a code or application change | Automated |
 | ADH-01 | Ad hoc / input | P2 | Try leading/trailing spaces, long values, punctuation, and repeated submit; check validation and no broken layout | Manual |
 | EXP-01 | Exploratory | P2 | Explore back/forward navigation, refresh, empty-cart transitions, and browser history | Manual |
-| COMP-01 | Compatibility | P2 | Repeat critical journey in supported Chromium, Firefox, and WebKit versions | Manual / not configured |
+| COMP-01 | Compatibility | P2 | Run the automated suite in Chromium, Firefox, and WebKit | Automated |
 | RWD-01 | Responsive | P2 | Check login, catalog, cart, and checkout at narrow mobile and tablet widths | Manual |
 | A11Y-01 | Accessibility | P2 | Keyboard-only flow, visible focus, labels, accessible names, contrast, and screen-reader announcements | Manual / not audited |
 | PERF-01 | Performance | P3 | Measure page-load and checkout response against an agreed performance budget | Manual / no budget defined |
@@ -63,8 +65,9 @@ human observation or dedicated tooling before it can be considered covered.
 5. Complete checkout with valid details and verify the order confirmation.
 6. Confirm there are no uncaught page errors or unexpected navigation failures.
 
-Items 1–5 have automated coverage in the smoke subset. Browser-console errors
-and cross-browser/device observations are not currently asserted by this suite.
+Items 1–5 have automated coverage in the smoke subset across Chromium, Firefox,
+and WebKit. Browser-console errors and mobile-device observations are not
+currently asserted by this suite.
 
 ## Defect register
 

@@ -12,6 +12,10 @@ permissions:
 
 jobs:
   test:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
@@ -28,16 +32,16 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps ${{ matrix.browser }}
 
       - name: Run end-to-end tests
-        run: npm test
+        run: npm run test:${{ matrix.browser }}
 
       - name: Upload Playwright reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-reports
+          name: playwright-reports-${{ matrix.browser }}
           path: |
             playwright-report/
             test-results/
