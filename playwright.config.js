@@ -17,5 +17,13 @@ module.exports = defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     ...devices['Desktop Chrome']
-  }
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'mobile-chromium-smoke',
+      grep: /@smoke/,
+      use: { ...devices['Pixel 7'] }
+    }
+  ]
 });

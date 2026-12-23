@@ -8,6 +8,7 @@
     "test:smoke": "playwright test --grep @smoke",
     "test:negative": "playwright test --grep @negative",
     "test:regression": "playwright test --grep @regression",
+    "test:mobile": "playwright test --project=mobile-chromium-smoke",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report",

@@ -12,10 +12,12 @@ performance, accessibility, or compatibility.
 | Smoke | Fast check of the critical login, add-to-cart, and order journey | `npm run test:smoke` |
 | Negative | Verify validation and rejected-input behavior | `npm run test:negative` |
 | Regression | Run the automated functional baseline | `npm run test:regression` or `npm test` |
+| Mobile smoke | Run the smoke journey with Pixel 7 mobile emulation in Chromium | `npm run test:mobile` |
 
 Tests in a category can be combined with `npx playwright test --grep
 "@smoke\|@negative"` if needed. CI runs the full suite on pushes and pull
-requests to `main`.
+requests to `main`. The smoke-tagged journey also runs in Pixel 7 mobile
+emulation.
 
 ## Test-case catalogue
 
