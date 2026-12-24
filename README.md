@@ -16,9 +16,11 @@ npm test
 npm run test:smoke
 npm run test:negative
 npm run test:regression
+npm run test:a11y
 npm run test:chromium
 npm run test:firefox
 npm run test:webkit
+npm run test:mobile
 npm run test:headed
 npm run test:ui
 npm run test:report
@@ -34,6 +36,15 @@ npx playwright install chromium firefox webkit
 `npm test` runs the suite in Chromium, Firefox, and WebKit. Use the
 browser-specific commands above to run one engine.
 
+`npm run test:mobile` runs the smoke-tagged login, cart, and checkout journey
+using Pixel 7 mobile emulation in Chromium.
+
+The accessibility suite scans the login, product catalog, and cart in Chromium
+for automatically detectable WCAG 2.0/2.1 A/AA violations. It is also included
+in the full cross-browser suite; use `npm run test:a11y` to run it by itself.
+Automated scans do not replace manual keyboard, screen-reader, or usability
+checks.
+
 `npm test` runs the full suite and generates:
 
 - HTML report: `playwright-report/index.html`
@@ -47,9 +58,10 @@ the latest execution results, the test-type inventory, and the defect register.
 See [docs/TEST-STRATEGY.md](docs/TEST-STRATEGY.md) for the full manual and
 automated test-case catalogue, smoke checklist, and defect-tracking guidance.
 
-GitHub Actions runs the end-to-end suite in Chromium, Firefox, and WebKit on
-pushes and pull requests targeting `main`. Each browser job uploads its HTML
-and JUnit reports as a separate artifact, including when tests fail.
+GitHub Actions runs the end-to-end suite in Chromium, Firefox, and WebKit, plus
+the smoke-tagged journey with Pixel 7 mobile emulation, on pushes and pull
+requests targeting `main`. Each job uploads its HTML and JUnit reports as a
+separate artifact, including when tests fail.
 
 Tests use the supplied SauceDemo standard account by default. Override credentials
 or the target URL with `SAUCE_USERNAME`, `SAUCE_PASSWORD`, and `BASE_URL`

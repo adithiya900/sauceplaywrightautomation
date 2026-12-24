@@ -4,20 +4,24 @@
 
 This project tests the public SauceDemo storefront at `https://www.saucedemo.com`
 using Playwright and the standard test account. The automated tests are
-browser-based functional checks; they do not prove production security,
-performance, accessibility, or compatibility.
+browser-based functional checks and automated accessibility scans; they do not
+prove production security, performance, complete accessibility, or
+compatibility.
 
 | Suite | Purpose | Run |
 | --- | --- | --- |
 | Smoke | Fast check of the critical login, add-to-cart, and order journey | `npm run test:smoke` |
+| Mobile smoke | Run the smoke journey with Pixel 7 mobile emulation in Chromium | `npm run test:mobile` |
 | Negative | Verify validation and rejected-input behavior | `npm run test:negative` |
 | Regression | Run the automated functional baseline | `npm run test:regression` or `npm test` |
+| Accessibility | Scan login, catalog, and cart for automated WCAG 2.0/2.1 A/AA violations | `npm run test:a11y` |
 
 Tests in a category can be combined with `npx playwright test --grep
-"@smoke\|@negative"` if needed. The suite runs in Chromium, Firefox, and
-WebKit; select one with `npm run test:chromium`, `npm run test:firefox`, or
-`npm run test:webkit`. CI runs each browser independently on pushes and pull
-requests to `main`.
+"@smoke\|@negative"` if needed. The regression suite runs in Chromium, Firefox,
+and WebKit; select one with `npm run test:chromium`, `npm run test:firefox`, or
+`npm run test:webkit`. The smoke-tagged journey also runs in Pixel 7 mobile
+emulation with `npm run test:mobile`. CI runs each desktop browser and the
+mobile smoke job independently on pushes and pull requests to `main`.
 
 ## Test-case catalogue
 
@@ -49,7 +53,7 @@ human observation or dedicated tooling before it can be considered covered.
 | EXP-01 | Exploratory | P2 | Explore back/forward navigation, refresh, empty-cart transitions, and browser history | Manual |
 | COMP-01 | Compatibility | P2 | Run the automated suite in Chromium, Firefox, and WebKit | Automated |
 | RWD-01 | Responsive | P2 | Check login, catalog, cart, and checkout at narrow mobile and tablet widths | Manual |
-| A11Y-01 | Accessibility | P2 | Keyboard-only flow, visible focus, labels, accessible names, contrast, and screen-reader announcements | Manual / not audited |
+| A11Y-01 | Accessibility | P2 | Automated WCAG 2.0/2.1 A/AA scan of login, catalog, and cart; keyboard-only flow, visible focus, contrast, and screen-reader announcements | Automated scan / manual checks still required |
 | PERF-01 | Performance | P3 | Measure page-load and checkout response against an agreed performance budget | Manual / no budget defined |
 | SEC-01 | Security | P1 | Review authentication, session handling, transport, and input handling with authorization | Manual / no security test performed |
 | INT-01 | Integration | P2 | Verify application-to-service behavior and error handling when dependencies fail | Manual / internals unavailable |
@@ -98,3 +102,8 @@ until impact is understood.
 run, `npm run test:pdf` creates `reports/saucedemo-test-report.pdf` with that
 run's results and this catalogue's coverage summary. The PDF reflects the most
 recent JUnit run, not a full manual QA certification.
+
+The accessibility suite uses axe-core to identify automatically detectable
+WCAG 2.0/2.1 A/AA issues on the login, catalog, and cart pages. It does not
+assess every accessibility requirement; keyboard, screen-reader, and usability
+checks remain manual.

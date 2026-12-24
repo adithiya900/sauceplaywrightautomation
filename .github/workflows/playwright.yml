@@ -15,7 +15,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        include:
+          - browser: chromium
+            install_browser: chromium
+            test_script: test:chromium
+          - browser: firefox
+            install_browser: firefox
+            test_script: test:firefox
+          - browser: webkit
+            install_browser: webkit
+            test_script: test:webkit
+          - browser: mobile-chromium
+            install_browser: chromium
+            test_script: test:mobile
     timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
@@ -32,10 +44,10 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browser
-        run: npx playwright install --with-deps ${{ matrix.browser }}
+        run: npx playwright install --with-deps ${{ matrix.install_browser }}
 
       - name: Run end-to-end tests
-        run: npm run test:${{ matrix.browser }}
+        run: npm run ${{ matrix.test_script }}
 
       - name: Upload Playwright reports
         if: always()

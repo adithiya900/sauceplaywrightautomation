@@ -8,15 +8,18 @@
     "test:smoke": "playwright test --grep @smoke",
     "test:negative": "playwright test --grep @negative",
     "test:regression": "playwright test --grep @regression",
+    "test:a11y": "playwright test --grep @a11y --project=chromium",
     "test:chromium": "playwright test --project=chromium",
     "test:firefox": "playwright test --project=firefox",
     "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project=mobile-chromium-smoke",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report",
     "test:pdf": "node scripts/create-pdf-report.js"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.57.0"
   }
 }
