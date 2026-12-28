@@ -17,5 +17,9 @@ module.exports = defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     ...devices['Desktop Chrome']
-  }
+  },
+  projects: [
+    { name: 'chromium', grepInvert: /@availability/ },
+    { name: 'availability', grep: /@availability/ }
+  ]
 });

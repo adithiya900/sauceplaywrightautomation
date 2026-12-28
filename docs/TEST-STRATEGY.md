@@ -3,19 +3,20 @@
 ## Scope and execution
 
 This project tests the public SauceDemo storefront at `https://www.saucedemo.com`
-using Playwright and the standard test account. The automated tests are
-browser-based functional checks; they do not prove production security,
-performance, accessibility, or compatibility.
+using Playwright and the standard test account. Automated coverage includes
+browser-based functional checks and an HTTP availability check; it does not
+prove production security, performance, accessibility, or compatibility.
 
 | Suite | Purpose | Run |
 | --- | --- | --- |
 | Smoke | Fast check of the critical login, add-to-cart, and order journey | `npm run test:smoke` |
+| Availability | Verify the configured storefront returns a successful HTML response | `npm run test:availability` |
 | Negative | Verify validation and rejected-input behavior | `npm run test:negative` |
 | Regression | Run the automated functional baseline | `npm run test:regression` or `npm test` |
 
 Tests in a category can be combined with `npx playwright test --grep
-"@smoke\|@negative"` if needed. CI runs the full suite on pushes and pull
-requests to `main`.
+"@smoke\|@negative"` if needed. CI runs the full browser suite and storefront
+availability check on pushes and pull requests to `main`.
 
 ## Test-case catalogue
 
@@ -36,6 +37,7 @@ human observation or dedicated tooling before it can be considered covered.
 | NEG-06 | Negative / login | P1 | Unknown username with otherwise valid password is rejected | Automated |
 | NEG-07 | Negative / access | P1 | Locked-out account is rejected with a clear message | Automated |
 | NEG-08 | Negative / checkout | P1 | Each required checkout field is validated independently | Automated |
+| AV-01 | Availability | P1 | Storefront responds successfully with an HTML page containing the SauceDemo title | Automated |
 | FUN-01 | Functional / catalog | P2 | Product names sort A–Z and Z–A | Automated |
 | FUN-02 | Functional / catalog | P2 | Prices sort low-to-high and high-to-low | Automated |
 | FUN-03 | Functional / navigation | P2 | Product details open and return to the catalog | Automated |
