@@ -15,7 +15,18 @@ module.exports = defineConfig({
     baseURL: process.env.BASE_URL || 'https://www.saucedemo.com',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
-    ...devices['Desktop Chrome']
-  }
+    video: 'retain-on-failure'
+  },
+  projects: [
+    { name: 'chromium', grepInvert: /@availability/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', grepInvert: /@availability/, use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', grepInvert: /@availability/, use: { ...devices['Desktop Safari'] } },
+    {
+      name: 'mobile-chromium-smoke',
+      grep: /@smoke/,
+      grepInvert: /@availability/,
+      use: { ...devices['Pixel 7'] }
+    },
+    { name: 'availability', grep: /@availability/ }
+  ]
 });

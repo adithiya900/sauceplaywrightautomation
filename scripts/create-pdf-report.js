@@ -63,7 +63,7 @@ const testTypes = [
   ['Regression', 'Automated functional baseline across login, catalog, cart, and checkout'],
   ['Ad hoc / exploratory', 'Manual input, navigation, and recovery exploration'],
   ['Compatibility / responsive', 'Manual browser and viewport coverage'],
-  ['Accessibility / usability', 'Manual keyboard, assistive-technology, and clarity checks'],
+  ['Accessibility / usability', 'Automated axe-core WCAG scan plus manual keyboard, assistive-technology, and clarity checks'],
   ['Performance / integration / security', 'Requires dedicated measurements, access, and authorization']
 ];
 const typeRows = testTypes.map(([type, coverage]) =>
