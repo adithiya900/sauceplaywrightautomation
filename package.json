@@ -18,7 +18,8 @@
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report",
-    "test:pdf": "node scripts/create-pdf-report.js"
+    "test:pdf": "node scripts/create-pdf-report.js",
+    "test:download": "node scripts/download-test-artifact.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

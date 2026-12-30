@@ -65,6 +65,19 @@ Create a PDF summary from the latest JUnit results with `npm run test:pdf`.
 The generated PDF is saved to `reports/saucedemo-test-report.pdf` and includes
 the latest execution results, the test-type inventory, and the defect register.
 
+Download a generated test artifact to the local `downloads/` folder with:
+
+```powershell
+npm run test:download -- --file html
+npm run test:download -- --file junit
+npm run test:download -- --file pdf
+```
+
+Run `npm run test:download -- --list` to show the available artifacts, or run
+`npm run test:download` without arguments to choose an artifact interactively.
+The HTML, JUnit XML, and PDF files must already exist, so run the relevant tests
+or `npm run test:pdf` before downloading them.
+
 See [docs/TEST-STRATEGY.md](docs/TEST-STRATEGY.md) for the full manual and
 automated test-case catalogue, smoke checklist, and defect-tracking guidance.
 
