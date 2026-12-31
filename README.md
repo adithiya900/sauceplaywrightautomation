@@ -92,8 +92,9 @@ or the target URL with `SAUCE_USERNAME`, `SAUCE_PASSWORD`, and `BASE_URL`
 environment variables when needed.
 
 The regression suite covers successful and rejected logins, catalog navigation
-and sorting, product details, cart operations, required checkout fields, checkout
-cancellation, order totals and completion, and logout. Smoke and negative subsets
-can be selected independently. This is broad automated functional coverage, not
-a guarantee of every possible input or browser/device combination.
+and sorting, product details, cart operations (including cart persistence after
+refresh), required checkout fields, checkout cancellation, order totals and
+completion, and logout. Smoke and negative subsets can be selected independently.
+This is broad automated functional coverage, not a guarantee of every possible
+input or browser/device combination.
 Playwright also saves traces, screenshots, and video for failures.

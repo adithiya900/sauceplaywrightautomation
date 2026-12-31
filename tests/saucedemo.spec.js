@@ -106,6 +106,16 @@ test.describe('Product catalog', { tag: '@regression' }, () => {
     await expect(page.getByText('Products', { exact: true })).toBeVisible();
   });
 
+  test('preserves the cart when the catalog page is refreshed', { tag: '@smoke' }, async ({ page }) => {
+    await addProduct(page, 'Sauce Labs Backpack');
+    await page.reload();
+
+    await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+    await page.locator('[data-test="shopping-cart-link"]').click();
+    await expect(page.locator('.cart_item')).toHaveCount(1);
+    await expect(page.getByText('Sauce Labs Backpack', { exact: true })).toBeVisible();
+  });
+
   test('shows an empty cart when no products have been added', async ({ page }) => {
     await page.locator('[data-test="shopping-cart-link"]').click();
 
